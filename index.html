@@ -170,6 +170,17 @@ p{color:#55556e}
  .presets{grid-template-columns:repeat(2,1fr)}
  .presets button{flex-direction:row;min-height:46px}
 }
+#methods{margin-top:14px;gap:4px}
+#methods .tabs button{padding:0 18px}
+#methods .plain{color:var(--ui-accent);padding-right:2px}
+#methods .plain svg,#methods .plain i{width:16px;height:16px}
+#sliders.focusing{margin-top:12px;padding-top:12px}
+#working{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-size:.875rem;color:white;background:#292240db;border-radius:10px;padding:6px 14px;pointer-events:none}
+@media(max-width:39.999rem){
+ #methods{margin-top:8px}
+ #methods .tabs button{padding:0 14px}
+ #sliders.focusing{margin-top:8px;padding-top:10px}
+}
 </style>
 
 </head>
@@ -199,6 +210,7 @@ p{color:#55556e}
       <input id="divider" type="range" min="0" max="100" step=".1" value="50" aria-label="원본과 보정 비교선">
     </div>
     <div id="drag" hidden>여기에 이미지 놓기</div>
+    <div id="working" role="status" hidden>정밀 보정 중…</div>
     <div id="busy" role="status" hidden>이미지 여는 중…</div>
   </div>
   <div class="bottom row">
@@ -220,6 +232,13 @@ p{color:#55556e}
     <button data-preset="light"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iOC44IiBmaWxsPSIjZmZiYzM1Ii8+PHBhdGggc3Ryb2tlPSIjZmZhODI4IiBzdHJva2Utd2lkdGg9IjIuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBkPSJNMTYgMnYybTAgMjR2Mk0yIDE2aDJtMjQgMGgyTTYgNmwxLjUgMS41bTE3IDE3TDI2IDI2TTYgMjZsMS41LTEuNW0xNy0xN0wyNiA2Ii8+PC9zdmc+Cg==">밝게</button>
     <button data-preset="soft"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJnIj48c3RvcCBzdG9wLWNvbG9yPSIjNzA1NWY3Ii8+PHN0b3Agb2Zmc2V0PSIuNDciIHN0b3AtY29sb3I9IiM5Zjg4ZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlZGU2ZmYiIHN0b3Atb3BhY2l0eT0iLjEiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxNiIgZmlsbD0idXJsKCNnKSIvPjwvc3ZnPgo=">부드럽게</button>
   </div>
+  <div class="row" id="methods">
+    <div class="tabs row" role="group" aria-label="번짐 보정 방식">
+      <button id="quick" aria-pressed="false">기본</button>
+      <button id="fine" aria-pressed="true">정밀</button>
+    </div>
+    <button class="plain push" id="auto" title="번짐 범위 자동 맞춤"><i data-i="fit"></i>자동 맞춤</button>
+  </div>
   <div id="sliders"></div>
   <button id="save"><i data-i="save"></i>보정 이미지 저장</button>
 </section>
@@ -228,7 +247,7 @@ p{color:#55556e}
 <dialog id="info">
  <div class="row"><h2>픽셀봄 사용법</h2><button id="close" class="plain push" aria-label="닫기"><i data-i="close"></i></button></div>
  <h3>캡처 한 장으로 시작해</h3><p>이미지 열기에서 캡처를 골라 줘. 컴퓨터에선 화면에 끌어 놓거나 붙여넣어도 돼.</p>
- <h3>전체가 뿌옇게 번졌다면</h3><p>‘번짐 보정’으로 시작해. 번짐 범위는 이미지의 짧은 변에 비해 얼마나 넓게 흐려졌는지 나타내. 작은 썸네일이 여러 개면 범위를 줄여 봐. 테두리에 띠가 생기면 강도를 낮춰 줘.</p>
+ <h3>전체가 뿌옇게 번졌다면</h3><p>‘번짐 보정’의 정밀 모드는 캡처 속 경계를 분석해서 번짐 범위를 추정해. 색은 그대로 두고 윤곽부터 비교해 봐. 번짐 범위는 이미지의 짧은 변에 비해 얼마나 넓게 흐려졌는지 나타내. ‘자동 맞춤’은 번짐 범위만 다시 설정해. 작은 썸네일이 여러 개면 범위를 줄여 봐. 테두리에 띠가 생기면 강도를 낮춰 줘.</p>
  <h3>머리색을 비교해 봐</h3><p>번짐 보정 상태에서 채도와 밝기를 조금씩 올려 봐. 네모난 모자이크에는 ‘부드럽게’나 ‘색 강조’를 써 봐.</p>
  <h3>원본도 함께 확인해</h3><p>‘비교’를 누르고 경계선을 움직이면 같은 위치의 색을 비교할 수 있어. 두 손가락이나 확대 버튼으로 키운 뒤 이미지를 끌어서 이동해 봐.</p>
  <p class="caution">모자이크에 남은 색을 바탕으로 보여 줘. 사라진 디테일은 복원할 수 없고 보정한 색은 실제와 다를 수 있어.</p>
@@ -408,6 +427,140 @@ function prepareFocus(data,w,h){
  };
 }
 
+// Area average. Ignore a trailing partial cell when estimating the blur.
+function reduceRGB(p,w,h,limit){
+ const short=Math.min(w,h);
+ const step=Math.max(1,Math.ceil(Math.max(w,h)/limit));
+ const nx=Math.ceil(w/step),ny=Math.ceil(h/step),rgb=new Float32Array(nx*ny*3);
+ for(let y=0;y<h;y++){
+  const row=Math.floor(y/step)*nx;
+  for(let x=0,k=y*w*4;x<w;x++,k+=4){
+   const i=(row+Math.floor(x/step))*3;
+   rgb[i]+=p[k];rgb[i+1]+=p[k+1];rgb[i+2]+=p[k+2];
+  }
+ }
+ for(let y=0;y<ny;y++)for(let x=0,i=y*nx*3;x<nx;x++,i+=3){
+  const area=Math.min(step,w-x*step)*Math.min(step,h-y*step);
+  rgb[i]/=area;rgb[i+1]/=area;rgb[i+2]/=area;
+ }
+ return {nx,ny,step,rgb,short:short/step};
+}
+function estimateRadius({nx:w,ny:h,rgb,short}){
+ const gray=new Float32Array(w*h);
+ for(let i=0;i<gray.length;i++)gray[i]=.25*rgb[i*3]+.6*rgb[i*3+1]+.15*rgb[i*3+2];
+ const estimates=[];
+ for(const [size,num,step,stride] of [[w,h,1,w],[h,w,w,1]]){
+  const pad=Math.max(1,Math.round(short*.012));
+  for(let row=pad;row<num-pad;row+=2){
+   const deriv=new Float32Array(size);
+   for(let j=pad;j<size-pad;j++){
+    const i=row*stride+j*step;
+    for(let t=-pad;t<=pad;t++)deriv[j]+=gray[i+t*stride+pad*step]-gray[i+t*stride-pad*step];
+    deriv[j]/=(2*pad+1)*2*pad;
+   }
+   for(let j=2*pad;j<size-2*pad;j++){
+    const g=deriv[j],v=Math.abs(g);
+    if(v<30/short||v<Math.abs(deriv[j-1])||v<=Math.abs(deriv[j+1]))continue;
+    let a=j,b=j;
+    while(a>pad&&deriv[a]/g>.5)a--;
+    while(b<size-pad-1&&deriv[b]/g>.5)b++;
+    if(a===pad||b===size-pad-1)continue;
+    const span=b-a-(.5*g-deriv[a])/(deriv[a+1]-deriv[a])-(.5*g-deriv[b])/(deriv[b-1]-deriv[b]);
+    if(v*span<35)continue;
+    let strongest=true;
+    for(let k=a;k<=b;k++)if(Math.abs(deriv[k])>v){strongest=false;break}
+    if(!strongest)continue;
+    const sigma=Math.sqrt(Math.max(0,(span/2.355)**2-pad*pad/3));
+    estimates.push([100*sigma/short,v*span]);
+   }
+  }
+ }
+ if(estimates.length<6)return null;
+ estimates.sort((a,b)=>a[0]-b[0]);
+ const total=estimates.reduce((s,a)=>s+a[1],0);
+ const percentile=q=>{let p=0;for(const [v,w] of estimates){p+=w;if(p>=q*total)return v}};
+ return Math.min(10,Math.max(.5,Math.round(9.1*percentile(.45))/10));
+}
+// Solve for a bounded RGB field whose re-blurred image matches the observation.
+// A vector total-variation penalty gives all three channels a shared edge map.
+function solvePrecise(data,w,h,radius,prepared=null){
+ const limit=Math.max(90,Math.min(210,Math.ceil(390*Math.max(w,h)/(radius*Math.min(w,h)))));
+ const grid=prepared||reduceRGB(data,w,h,limit);
+ const {nx,ny,rgb:src,short}=grid;
+ const sigma=short*radius/100;
+ const n=src.length,dx=3,dy=3*nx;
+ if(sigma<.6||nx<4||ny<4)return null;
+ const current=src.slice(),next=src.slice(),scratch=new Float32Array(n),residual=new Float32Array(n),grad=new Float32Array(n);
+ const rad=Math.max(0,Math.floor(Math.sqrt(sigma*sigma+.25)-.5));
+ const extra=Math.round(3*(sigma*sigma-rad*(rad+1))/(2*rad+2));
+ // Symmetric reflection makes each box pass its own adjoint.
+ function pass(input,output,r,vertical){
+  const len=vertical?ny:nx,rows=vertical?nx:ny,step=vertical?dy:dx,pitch=vertical?dx:dy;
+  const inv=1/(2*r+1);
+  for(let i=0;i<rows;i++){
+   const start=i*pitch;
+   let R=0,G=0,B=0;
+   for(let t=-r;t<=r;t++){
+    const l=start+(t<0?-t-1:t)*step;
+    R+=input[l];G+=input[l+1];B+=input[l+2];
+   }
+   for(let j=0,k=start;j<len;j++,k+=step){
+    output[k]=R*inv;output[k+1]=G*inv;output[k+2]=B*inv;
+    const a=start+(j<r?r-j-1:j-r)*step;
+    const b=start+(j+r+1>=len?2*len-j-r-2:j+r+1)*step;
+    R+=input[b]-input[a];G+=input[b+1]-input[a+1];B+=input[b+2]-input[a+2];
+   }
+  }
+ }
+ function blur(input,out){
+  for(let i=0;i<3;i++){
+   const r=rad+Number(i<extra);
+   pass(i?out:input,scratch,r,false);pass(scratch,out,r,true);
+  }
+ }
+ const weight=.55;
+ for(let iter=0;iter<92;iter++){
+  blur(next,residual);
+  for(let k=0;k<n;k++)residual[k]-=src[k];
+  blur(residual,grad);
+  for(let k=0;k<n;k+=3){
+   const a=(k+dx)%dy===0?k:k+dx,b=k+dy>=n?k:k+dy;
+   const r=next[k]-next[a],g=next[k+1]-next[a+1],v=next[k+2]-next[a+2];
+   const R=next[k]-next[b],G=next[k+1]-next[b+1],V=next[k+2]-next[b+2];
+   const f=weight/Math.sqrt(12+r*r+g*g+v*v+R*R+G*G+V*V);
+   grad[k]+=f*(r+R);grad[k+1]+=f*(g+G);grad[k+2]+=f*(v+V);
+   grad[a]-=f*r;grad[a+1]-=f*g;grad[a+2]-=f*v;
+   grad[b]-=f*R;grad[b+1]-=f*G;grad[b+2]-=f*V;
+  }
+  const momentum=iter/(iter+3);
+  for(let k=0;k<n;k++){
+   const val=Math.max(0,Math.min(255,next[k]-.73*grad[k]));
+   next[k]=val+momentum*(val-current[k]);
+   current[k]=val;
+  }
+ }
+ for(let i=0;i<n;i++)src[i]=current[i]-src[i];
+ return grid;
+}
+function applyPrecise(data,w,h,grid,out,strength){
+ const {step,nx,ny,rgb:p}=grid;
+ const amount=strength/100;
+ for(let y=0;y<h;y++){
+  const gy=Math.max(0,(y+.5)/step-.5),ty=gy%1;
+  const row=Math.floor(gy)*nx*3,below=Math.min(row+nx*3,(ny-1)*nx*3);
+  for(let x=0,k=4*y*w;x<w;x++,k+=4){
+   const gx=Math.max(0,(x+.5)/step-.5),tx=gx%1;
+   const a=Math.floor(gx)*3,b=Math.min(a+3,3*(nx-1));
+   for(let c=0;c<3;c++){
+    const u=p[row+a+c]*(1-tx)+p[row+b+c]*tx;
+    const v=p[below+a+c]*(1-tx)+p[below+b+c]*tx;
+    out[k+c]=data[k+c]+(u+(v-u)*ty)*amount;
+   }
+   out[k+3]=255;
+  }
+ }
+}
+
 // Render three original test portraits on a common sampling grid.
 function demoImage(){
  const img=document.createElement('canvas'), c=img.getContext('2d');
@@ -500,7 +653,7 @@ for(const i of document.querySelectorAll('[data-i]')){
  i.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[i.dataset.i]+'"/></svg>';
 }
 const stage=$('stage'),picture=$('picture'),original=$('original'),result=$('result'),divider=$('divider');
-const presets={focus:[0,32,4,12,5.5,80],soft:[60,5,0,0,0,0],color:[32,35,6,4,0,0],light:[32,18,4,40,0,0]};
+const presets={focus:[0,0,0,0,5.5,94],soft:[60,5,0,0,0,0],color:[32,35,6,4,0,0],light:[32,18,4,40,0,0]};
 let selection='color',focusFilter=null,sampleKind='none';
 const controls=['부드러움','채도','대비','밝기','번짐 범위','보정 강도'].map((name,i)=>{
  const row=document.createElement('div');row.className='control';
@@ -517,12 +670,66 @@ function tell(message){
  $('toast').textContent=message;$('toast').hidden=false;
  clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3500);
 }
+let measured=null,precise=true,cache=null,task=null,delay=0;
+function waiting(on){
+ $('working').hidden=!on;
+ $('save').disabled=on||!$('busy').hidden;
+}
+function stopJob(){
+ clearTimeout(delay);
+ if(task)task.terminate();
+ task=null;waiting(false);
+}
+function solveLater(radius){
+ stopJob();waiting(true);
+ delay=setTimeout(()=>{
+  function done(grid){
+   stopJob();
+   cache={radius,grid};
+   last=-1;
+   render();
+  }
+  const fallback=()=>done(solvePrecise(source.data,w,h,radius));
+  const dim=Math.max(90,Math.min(210,Math.ceil(390*Math.max(w,h)/(radius*Math.min(w,h)))));
+  const small=reduceRGB(source.data,w,h,dim);
+  const code=solvePrecise.toString()+';onmessage=({data})=>{self.postMessage(solvePrecise(null,data.w,data.h,data.radius,data.small))}';
+  let url;
+  try{
+   url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+   const worker=new Worker(url);task=worker;
+   worker.onmessage=e=>{if(task===worker)done(e.data)};
+   worker.onerror=e=>{e.preventDefault();if(task===worker)fallback()};
+   worker.postMessage({small,w,h,radius},[small.rgb.buffer]);
+  }catch{fallback()}finally{if(url)URL.revokeObjectURL(url)}
+ },100);
+}
+function method(flag){
+ precise=flag;
+ $('fine').setAttribute('aria-pressed',flag);
+ $('quick').setAttribute('aria-pressed',!flag);
+ adjust();
+}
+$('fine').onclick=()=>method(true);
+$('quick').onclick=()=>method(false);
+$('auto').onclick=()=>{
+ controls[4].value=measured??5.5;adjust();
+ tell(measured===null?'뚜렷한 경계가 부족해서 기본값 5.5%를 썼어.':'번짐 범위를 '+measured+'%로 맞췄어.');
+};
 function render(){
  cancelAnimationFrame(frame);
  const [softness,sat,contrast,brightness,radius,strength]=values;
- const key=selection==='focus'?radius+'-'+strength:softness;
+ const fine=selection==='focus'&&precise&&strength>0;
+ const key=selection==='focus'?radius+'-'+strength+'-'+precise:softness;
+ if(fine&&cache?.radius!==radius){
+  solveLater(radius);
+  if(last===-1)result.getContext('2d').putImageData(source,0,0);
+  return;
+ }
+ if(!$('working').hidden)stopJob();
  if(last!==key){
-  if(selection==='focus'){
+  if(fine&&cache.grid){
+   applyPrecise(source.data,w,h,cache.grid,blurred,strength);
+  }else if(selection==='focus'){
    if(!focusFilter)focusFilter=prepareFocus(source.data,w,h);
    focusFilter(blurred,radius,strength);
   }else smooth(source.data,blurred,temp,chip*softness/100);
@@ -544,10 +751,11 @@ function adjust(){
 }
 function preset(name){
  selection=name;
+ $('methods').hidden=name!=='focus';
  $('sliders').classList.toggle('focusing',name==='focus');
  controls.forEach((input,i)=>{
   input.parentNode.hidden=i===0?name==='focus':i>=4&&name!=='focus';
-  input.value=(sampleKind==='fog'&&i===4)?3.5:presets[name][i];
+  input.value=(name==='focus'&&i===4)?(measured??5.5):presets[name][i];
  });
  adjust();
 }
@@ -635,6 +843,7 @@ function install(img,name,sample='none'){
  const ctx=layer.getContext('2d',{willReadFrequently:true});
  ctx.fillStyle='#fff';ctx.fillRect(0,0,a,b);ctx.drawImage(img,0,0,a,b);
  const pixels=ctx.getImageData(0,0,a,b);
+ stopJob();cache=null;
  sampleKind=sample;focusFilter=null;
  w=a;h=b;source=pixels;
  if(sample==='fog'){
@@ -646,6 +855,7 @@ function install(img,name,sample='none'){
  }
  original.width=result.width=w;original.height=result.height=h;
  original.getContext('2d').drawImage(layer,0,0);layer.width=1;
+ measured=estimateRadius(reduceRGB(source.data,w,h,220));
  chip=blockSize(source);last=-1;
  blurred=new Uint8ClampedArray(source.data.length);
  output=new ImageData(w,h);temp={p:output.data,w,h};
@@ -665,7 +875,7 @@ async function loadFile(file){
   const img=new Image();img.src=url;await img.decode();
   if(id===turn)install(img,file.name||'붙여넣은 이미지');
  }catch{if(id===turn)tell('이미지를 열 수 없어. 다른 캡처를 골라 줘.')}
- finally{URL.revokeObjectURL(url);if(id===turn){$('busy').hidden=true;$('save').disabled=false}}
+ finally{URL.revokeObjectURL(url);if(id===turn){$('busy').hidden=true;$('save').disabled=!$('working').hidden}}
 }
 $('open').onclick=()=>$('file').click();
 $('file').onchange=e=>{loadFile(e.target.files[0]);e.target.value=''};
@@ -678,6 +888,7 @@ $('help').onclick=()=>$('info').showModal();
 $('close').onclick=()=>$('info').close();
 $('save').onclick=()=>{
  render();
+ if($('save').disabled)return;
  result.toBlob(blob=>{
   if(!blob)return tell('이미지를 저장할 수 없어.');
   const a=document.createElement('a');a.download='pixelbom.png';a.href=URL.createObjectURL(blob);
