@@ -136,6 +136,40 @@ p{color:#55556e}
  .zoom button{width:34px}
 }
 @media(prefers-reduced-motion:reduce){[data-web-ui]{--ui-speed:0ms}}
+.presets{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.presets button{font-size:.875rem;letter-spacing:-.045em;min-height:74px}
+.presets img{width:26px;height:26px}
+#sliders{margin:18px 0 14px;padding-top:16px;gap:7px 18px}
+#demo{margin-left:auto;white-space:nowrap}
+#demo:not([hidden])+.zoom{margin-left:0}
+@media(min-width:64rem) and (max-width:73rem){.hint{display:none}}
+@media(max-width:63.999rem){
+ .presets button{min-height:60px}
+ #sliders.focusing .control:last-child{grid-column:1/-1}
+ #demo{margin-left:0}
+}
+@media(max-width:45rem){.hint{display:none}}
+@media(max-width:39.999rem){
+ .presets button{flex-direction:column;gap:2px;min-height:62px;padding:4px 0}
+ .presets img{width:23px;height:23px}
+ #sliders{margin:14px 0 10px;padding-top:12px;gap:4px 14px}
+ .adjust{padding:12px 14px 14px}
+ #demo{gap:4px}
+ .zoom button{width:36px}
+ #zoom{min-width:48px}
+ #fit{margin-left:6px}
+ #fit:before{left:-3px}
+}
+@media(max-width:23rem){
+ .presets{gap:4px}
+ .adjust{padding-inline:10px}
+ #demo i{display:none}
+ .bar{padding-inline:9px}
+}
+@media(max-width:21rem){
+ .presets{grid-template-columns:repeat(2,1fr)}
+ .presets button{flex-direction:row;min-height:46px}
+}
 </style>
 
 </head>
@@ -169,7 +203,7 @@ p{color:#55556e}
   </div>
   <div class="bottom row">
     <div class="hint row"><i data-i="paste"></i><span>이미지를 끌어 놓거나 <kbd>Ctrl</kbd> + <kbd>V</kbd>로 붙여넣기</span></div>
-    <button id="demo" class="plain" hidden><i data-i="photo"></i>예시 보기</button>
+    <button id="demo" class="plain" hidden><i data-i="photo"></i><span id="nextSample">예시 보기</span></button>
     <div class="zoom row push">
       <button id="minus" aria-label="축소" title="축소"><i data-i="minus"></i></button>
       <output id="zoom">100%</output>
@@ -181,9 +215,10 @@ p{color:#55556e}
 <section class="panel adjust" aria-label="이미지 보정">
   <div class="row heading"><h2><i data-i="settings"></i>이미지 보정</h2><button id="reset" class="plain push"><i data-i="reset"></i>초기화</button></div>
   <div class="presets" role="group" aria-label="보정 프리셋">
-    <button data-preset="soft"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJnIj48c3RvcCBzdG9wLWNvbG9yPSIjNzA1NWY3Ii8+PHN0b3Agb2Zmc2V0PSIuNDciIHN0b3AtY29sb3I9IiM5Zjg4ZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlZGU2ZmYiIHN0b3Atb3BhY2l0eT0iLjEiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxNiIgZmlsbD0idXJsKCNnKSIvPjwvc3ZnPgo=">부드럽게</button>
+    <button data-preset="focus"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHBhdGggZD0iTTQgMTFWNlE0IDQgNiA0SDExTTIxIDRIMjZRMjggNCAyOCA2VjExTTI4IDIxVjI2UTI4IDI4IDI2IDI4SDIxTTExIDI4SDZRNCAyOCA0IDI2VjIxIiBmaWxsPSJub25lIiBzdHJva2U9IiM3NTU1ZWQiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iOC41IiBmaWxsPSIjYjhhYWZmIi8+PGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iNSIgZmlsbD0iIzYxNDBkOCIvPjxjaXJjbGUgY3g9IjE0IiBjeT0iMTQiIHI9IjIiIGZpbGw9IndoaXRlIi8+PC9zdmc+Cg==">번짐 보정</button>
     <button data-preset="color" aria-pressed="true"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGNpcmNsZSBjeD0iMTYiIGN5PSIxMSIgcj0iOSIgZmlsbD0iI2ZmNzI5ZSIvPjxjaXJjbGUgY3g9IjEwLjUiIGN5PSIyMSIgcj0iOSIgZmlsbD0iI2ZmY2E1MSIvPjxjaXJjbGUgY3g9IjIxLjUiIGN5PSIyMSIgcj0iOSIgZmlsbD0iIzYyYmVmZSIvPjxwYXRoIGQ9Ik03IDEzYTkgOSAwIDAgMSAxMiA2IDkgOSAwIDAgMS0xMi02IiBmaWxsPSIjZmY4NTQ3Ii8+PHBhdGggZD0iTTI1IDEzYTkgOSAwIDAgMC0xMiA2IDkgOSAwIDAgMCAxMi02IiBmaWxsPSIjOTk1NWVkIi8+PHBhdGggZD0iTTE2IDE0YTkgOSAwIDAgMCAwIDE0IDkgOSAwIDAgMCAwLTE0IiBmaWxsPSIjM2ZjZmEyIi8+PHBhdGggZD0iTTE2IDE0cTMgMiAzIDUtMyAyLTYgMCAwLTMgMy01IiBmaWxsPSIjZmZmNWVlIi8+PC9zdmc+Cg==">색 강조</button>
     <button data-preset="light"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iOC44IiBmaWxsPSIjZmZiYzM1Ii8+PHBhdGggc3Ryb2tlPSIjZmZhODI4IiBzdHJva2Utd2lkdGg9IjIuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBkPSJNMTYgMnYybTAgMjR2Mk0yIDE2aDJtMjQgMGgyTTYgNmwxLjUgMS41bTE3IDE3TDI2IDI2TTYgMjZsMS41LTEuNW0xNy0xN0wyNiA2Ii8+PC9zdmc+Cg==">밝게</button>
+    <button data-preset="soft"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJnIj48c3RvcCBzdG9wLWNvbG9yPSIjNzA1NWY3Ii8+PHN0b3Agb2Zmc2V0PSIuNDciIHN0b3AtY29sb3I9IiM5Zjg4ZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlZGU2ZmYiIHN0b3Atb3BhY2l0eT0iLjEiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxNiIgZmlsbD0idXJsKCNnKSIvPjwvc3ZnPgo=">부드럽게</button>
   </div>
   <div id="sliders"></div>
   <button id="save"><i data-i="save"></i>보정 이미지 저장</button>
@@ -193,7 +228,8 @@ p{color:#55556e}
 <dialog id="info">
  <div class="row"><h2>픽셀봄 사용법</h2><button id="close" class="plain push" aria-label="닫기"><i data-i="close"></i></button></div>
  <h3>캡처 한 장으로 시작해</h3><p>이미지 열기에서 캡처를 골라 줘. 컴퓨터에선 화면에 끌어 놓거나 붙여넣어도 돼.</p>
- <h3>머리색을 비교해 봐</h3><p>색이 비슷하면 ‘색 강조’, 너무 어두우면 ‘밝게’를 눌러 봐. 머리와 배경이 섞여 보일 땐 부드러움 값을 낮춰 줘.</p>
+ <h3>전체가 뿌옇게 번졌다면</h3><p>‘번짐 보정’으로 시작해. 번짐 범위는 이미지의 짧은 변에 비해 얼마나 넓게 흐려졌는지 나타내. 작은 썸네일이 여러 개면 범위를 줄여 봐. 테두리에 띠가 생기면 강도를 낮춰 줘.</p>
+ <h3>머리색을 비교해 봐</h3><p>번짐 보정 상태에서 채도와 밝기를 조금씩 올려 봐. 네모난 모자이크에는 ‘부드럽게’나 ‘색 강조’를 써 봐.</p>
  <h3>원본도 함께 확인해</h3><p>‘비교’를 누르고 경계선을 움직이면 같은 위치의 색을 비교할 수 있어. 두 손가락이나 확대 버튼으로 키운 뒤 이미지를 끌어서 이동해 봐.</p>
  <p class="caution">모자이크에 남은 색을 바탕으로 보여 줘. 사라진 디테일은 복원할 수 없고 보정한 색은 실제와 다를 수 있어.</p>
 </dialog>
@@ -270,6 +306,106 @@ function tone(data,out,sat,contrast,brightness){
   const boost=Math.min(scale*factor,Math.max(scale,(255-center)/(Math.max(0.00001,Math.max(r,g,b)-l))),Math.max(scale,center/(Math.max(0.00001,l-Math.min(r,g,b)))));
   out[i]=center+(r-l)*boost;out[i+1]=center+(g-l)*boost;out[i+2]=center+(b-l)*boost;out[i+3]=255;
  }
+}
+
+// Radix-2 transform on one line of an interleaved real/imaginary grid.
+function transformLine(re,im,k,stride,n,inv){
+ for(let i=1,j=0;i<n;i++){
+  let bit=n>>1;
+  while(j&bit){j^=bit;bit>>=1}
+  j^=bit;
+  if(i<j){
+   const a=k+i*stride,b=k+j*stride;
+   let t=re[a];re[a]=re[b];re[b]=t;
+   t=im[a];im[a]=im[b];im[b]=t;
+  }
+ }
+ for(let len=2;len<=n;len*=2){
+  const theta=(inv?2:-2)*Math.PI/len,cos=Math.cos(theta),sin=Math.sin(theta);
+  const half=len>>1;
+  for(let start=0;start<n;start+=len){
+   let c=1,s=0;
+   for(let j=0;j<half;j++){
+    const a=k+(start+j)*stride,b=a+half*stride;
+    const u=c*re[b]-s*im[b],v=c*im[b]+s*re[b];
+    re[b]=re[a]-u;im[b]=im[a]-v;re[a]+=u;im[a]+=v;
+    const tmp=c*cos-s*sin;s=c*sin+s*cos;c=tmp;
+   }
+  }
+ }
+ if(inv)for(let i=k;i<k+n*stride;i+=stride){re[i]/=n;im[i]/=n}
+}
+function transform2D(re,im,w,h,inv){
+ for(let y=0;y<h;y++)transformLine(re,im,y*w,1,w,inv);
+ for(let x=0;x<w;x++)transformLine(re,im,x,w,h,inv);
+}
+// The working grid carries only the low and middle frequency correction.
+// Reflect borders to avoid coupling opposite sides of the screenshot.
+function prepareFocus(data,w,h){
+ const step=Math.max(1,Math.ceil(Math.max(w,h)/320));
+ const nx=Math.ceil(w/step),ny=Math.ceil(h/step);
+ const pad=Math.ceil(Math.min(nx,ny)*.35);
+ const length=n=>2**Math.ceil(Math.log2(n+2*pad));
+ const W=length(nx),H=length(ny),N=W*H;
+ const mirror=(i,n)=>{i=(i%(2*n)+2*n)%(2*n);return i>=n?2*n-1-i:i};
+ const planes=[0,1,2].map(()=>new Float32Array(nx*ny));
+ for(let y=0;y<h;y++){
+  const row=Math.floor(y/step)*nx;
+  for(let x=0,k=y*w*4;x<w;x++,k+=4){
+   const i=row+Math.floor(x/step);
+   planes[0][i]+=data[k];planes[1][i]+=data[k+1];planes[2][i]+=data[k+2];
+  }
+ }
+ const spectra=planes.map(small=>{
+  const re=new Float32Array(N),im=new Float32Array(N);
+  for(let y=0;y<ny;y++)for(let x=0;x<nx;x++)small[x+y*nx]/=Math.min(step,w-x*step)*Math.min(step,h-y*step);
+  for(let y=0;y<H;y++){
+   const row=mirror(y-pad,ny)*nx;
+   for(let x=0;x<W;x++)re[y*W+x]=small[row+mirror(x-pad,nx)];
+  }
+  transform2D(re,im,W,H,false);
+  return {re,im};
+ });
+ const re=new Float32Array(N),im=new Float32Array(N),gain=new Float32Array(N);
+ let previous=-1;
+ return function focus(out,radius,strength){
+  if(!strength){out.set(data);return}
+  if(radius!==previous){
+   previous=radius;
+   const sigma=radius/100*Math.min(w,h)/step;
+   const multiplier=-2*Math.PI**2*sigma*sigma;
+   for(let y=0;y<H;y++){
+    const ky=(Math.min(y,H-y)/H)**2;
+    for(let x=0;x<W;x++){
+     const g=Math.exp(multiplier*(ky+(Math.min(x,W-x)/W)**2));
+     // Regularized inverse Gaussian, subtract identity. No gain at DC or in lost detail.
+     gain[y*W+x]=(g-g*g)/(g*g+.007);
+    }
+   }
+   for(let c=0;c<3;c++){
+    const p=spectra[c];
+    for(let i=0;i<N;i++){re[i]=p.re[i]*gain[i];im[i]=p.im[i]*gain[i]}
+    transform2D(re,im,W,H,true);
+    for(let y=0;y<ny;y++)planes[c].set(re.subarray((y+pad)*W+pad,(y+pad)*W+pad+nx),y*nx);
+   }
+  }
+  const amount=strength*.01;
+  for(let y=0;y<h;y++){
+   const gy=Math.max(0,(y+.5)/step-.5),ty=gy%1;
+   const i0=Math.floor(gy)*nx,i1=Math.min(i0+nx,(ny-1)*nx);
+   for(let x=0,k=4*y*w;x<w;x++,k+=4){
+    const gx=Math.max(0,(x+.5)/step-.5),tx=gx%1;
+    const a=Math.floor(gx),b=Math.min(a+1,nx-1);
+    for(let c=0;c<3;c++){
+     const p=planes[c];
+     const u=p[i0+a]*(1-tx)+p[i0+b]*tx,v=p[i1+a]*(1-tx)+p[i1+b]*tx;
+     const delta=(u+(v-u)*ty)*amount;
+     out[k+c]=data[k+c]+delta/Math.sqrt(1+delta*delta/8100);
+    }
+    out[k+3]=255;
+   }
+  }
+ };
 }
 
 // Render three original test portraits on a common sampling grid.
@@ -364,14 +500,17 @@ for(const i of document.querySelectorAll('[data-i]')){
  i.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[i.dataset.i]+'"/></svg>';
 }
 const stage=$('stage'),picture=$('picture'),original=$('original'),result=$('result'),divider=$('divider');
-const presets={soft:[60,5,0,0],color:[32,35,6,4],light:[32,18,4,40]};
-const controls=['부드러움','채도','대비','밝기'].map((name,i)=>{
+const presets={focus:[0,32,4,12,5.5,80],soft:[60,5,0,0,0,0],color:[32,35,6,4,0,0],light:[32,18,4,40,0,0]};
+let selection='color',focusFilter=null,sampleKind='none';
+const controls=['부드러움','채도','대비','밝기','번짐 범위','보정 강도'].map((name,i)=>{
  const row=document.createElement('div');row.className='control';
- row.innerHTML='<label for="c'+i+'">'+name+'<output id="v'+i+'"></output></label><input type="range" id="c'+i+'" min="'+[0,-100,-70,-80][i]+'" max="'+[100,150,70,80][i]+'">';
+ row.innerHTML='<label for="c'+i+'">'+name+'<output id="v'+i+'"></output></label><input type="range" id="c'+i+'" min="'+[0,-100,-70,-80,.5,0][i]+'" max="'+[100,150,70,80,10,100][i]+'">';
  $('sliders').append(row);
- const input=$('c'+i);input.oninput=adjust;
+ const input=$('c'+i);if(i===4)input.step='.1';
+ input.oninput=adjust;
  return input;
 });
+$('sliders').prepend(controls[4].parentNode,controls[5].parentNode);
 let mode='after',zoom=1,dx=0,dy=0,w=0,h=0,base=0,source,blurred,output,temp,last=-1,values,frame,chip,timer;
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 function tell(message){
@@ -380,9 +519,14 @@ function tell(message){
 }
 function render(){
  cancelAnimationFrame(frame);
- const [softness,sat,contrast,brightness]=values;
- if(last!==softness){
-  smooth(source.data,blurred,temp,chip*softness/100);last=softness;
+ const [softness,sat,contrast,brightness,radius,strength]=values;
+ const key=selection==='focus'?radius+'-'+strength:softness;
+ if(last!==key){
+  if(selection==='focus'){
+   if(!focusFilter)focusFilter=prepareFocus(source.data,w,h);
+   focusFilter(blurred,radius,strength);
+  }else smooth(source.data,blurred,temp,chip*softness/100);
+  last=key;
  }
  tone(blurred,output.data,sat,contrast,brightness);
  result.getContext('2d').putImageData(output,0,0);
@@ -391,18 +535,24 @@ function adjust(){
  if(mode==='before')view('after');
  values=controls.map((input,i)=>{
   const v=+input.value;
-  $('v'+i).textContent=(i&&v>0?'+':'')+v;
+  $('v'+i).textContent=i===4?v+'%':(i>0&&i<4&&v>0?'+':'')+v;
   input.style.setProperty('--percent',100*(v-input.min)/(input.max-input.min)+'%');
   return v;
  });
- for(const b of document.querySelectorAll('[data-preset]'))b.setAttribute('aria-pressed',presets[b.dataset.preset].every((v,i)=>values[i]===v));
+ for(const b of document.querySelectorAll('[data-preset]'))b.setAttribute('aria-pressed',selection===b.dataset.preset);
  cancelAnimationFrame(frame);frame=requestAnimationFrame(render);
 }
 function preset(name){
- controls.forEach((input,i)=>input.value=presets[name][i]);adjust();
+ selection=name;
+ $('sliders').classList.toggle('focusing',name==='focus');
+ controls.forEach((input,i)=>{
+  input.parentNode.hidden=i===0?name==='focus':i>=4&&name!=='focus';
+  input.value=(sampleKind==='fog'&&i===4)?3.5:presets[name][i];
+ });
+ adjust();
 }
 for(const b of document.querySelectorAll('[data-preset]'))b.onclick=()=>preset(b.dataset.preset);
-$('reset').onclick=()=>{preset('color');tell('기본 보정값으로 되돌렸어.')};
+$('reset').onclick=()=>{preset(selection);tell('선택한 보정의 기본값으로 되돌렸어.')};
 function layout(){
  if(!w)return;
  const sw=stage.clientWidth,sh=stage.clientHeight,pad=parseInt(getComputedStyle(stage).getPropertyValue('--pad'));
@@ -477,7 +627,7 @@ stage.onkeydown=e=>{
  }
  e.preventDefault();layout();
 };
-function install(img,name,sample=false){
+function install(img,name,sample='none'){
  const width=img.naturalWidth||img.width,height=img.naturalHeight||img.height;
  const ratio=Math.min(1,5200/Math.max(width,height),Math.sqrt(3600000/(width*height)));
  const a=Math.max(1,Math.round(width*ratio)),b=Math.max(1,Math.round(height*ratio));
@@ -485,15 +635,24 @@ function install(img,name,sample=false){
  const ctx=layer.getContext('2d',{willReadFrequently:true});
  ctx.fillStyle='#fff';ctx.fillRect(0,0,a,b);ctx.drawImage(img,0,0,a,b);
  const pixels=ctx.getImageData(0,0,a,b);
+ sampleKind=sample;focusFilter=null;
  w=a;h=b;source=pixels;
+ if(sample==='fog'){
+  const tmp=new Uint8ClampedArray(source.data.length);
+  const buf=new Float32Array(source.data.length);
+  const work=new Float32Array(source.data.length);
+  smooth(source.data,work,{p:buf,w,h},Math.min(w,h)*.035);
+  tmp.set(work);source.data.set(tmp);ctx.putImageData(source,0,0);
+ }
  original.width=result.width=w;original.height=result.height=h;
  original.getContext('2d').drawImage(layer,0,0);layer.width=1;
  chip=blockSize(source);last=-1;
  blurred=new Uint8ClampedArray(source.data.length);
  output=new ImageData(w,h);temp={p:output.data,w,h};
  $('name').textContent=$('name').title=name;$('size').textContent=w+' × '+h;
- $('demo').hidden=sample;document.querySelector('.hint').hidden=!sample;
- zoom=1;dx=dy=0;divider.value=50;view('after');preset('color');render();
+ $('demo').hidden=false;document.querySelector('.hint').hidden=sample==='none';
+ $('nextSample').textContent=sample==='fog'?'모자이크 예시':sample==='pixel'?'흐림 예시':'예시 보기';
+ zoom=1;dx=dy=0;divider.value=50;view('after');preset(sample==='pixel'?'color':'focus');render();
  if(ratio<1)tell('큰 이미지라 '+w+' × '+h+' 크기로 줄였어. 이 크기로 저장돼.');
 }
 let turn=0;
@@ -514,7 +673,7 @@ window.onpaste=e=>{const f=Array.from(e.clipboardData.files).find(f=>f.type.star
 window.ondragover=e=>{e.preventDefault();$('drag').hidden=false};
 window.ondragleave=e=>{if(!e.relatedTarget)$('drag').hidden=true};
 window.ondrop=e=>{e.preventDefault();$('drag').hidden=true;loadFile(e.dataTransfer.files[0])};
-$('demo').onclick=()=>{turn++;$('busy').hidden=true;$('save').disabled=false;install(demoImage(),'예시 이미지',true)};
+$('demo').onclick=()=>{turn++;$('busy').hidden=true;$('save').disabled=false;const fog=sampleKind!=='fog';install(demoImage(),fog?'흐림 예시':'모자이크 예시',fog?'fog':'pixel')};
 $('help').onclick=()=>$('info').showModal();
 $('close').onclick=()=>$('info').close();
 $('save').onclick=()=>{
